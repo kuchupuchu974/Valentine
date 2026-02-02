@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Valentine 💜</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #E9DEFF, #D8C9FF);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card {
+      background: #F6F0FF;
+      padding: 26px;
+      border-radius: 22px;
+      width: 90%;
+      max-width: 380px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+      position: relative;
+      z-index: 2;
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      color: #6B4EFF;
+      font-size: 22px;
+      margin-bottom: 12px;
+    }
+
+    p {
+      color: #4b3b78;
+      font-size: 15px;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 28px;
+    }
+
+    button {
+      flex: 1;
+      padding: 14px;
+      border-radius: 30px;
+      border: none;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: #7B5CFF;
+      color: white;
+    }
+
+    #noBtn {
+      background: #D3C8FF;
+      color: #4b3b78;
+    }
+
+    .love-text {
+      margin-top: 25px;
+      font-size: 14px;
+      color: #5a4895;
+    }
+
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 18px;
+      animation: floatUp linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-120vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card" id="card">
+    <h1>Hi baby girl 💜</h1>
+    <p>
+      Will you be my Valentine? 💗  
+      <br><br>
+      From the moment we came into a relationship at  
+      <b>1:01 a.m.</b> ⏰  
+      <br>
+      my heart chose you forever 🫶🏻
+    </p>
+
+    <div class="buttons">
+      <button id="yesBtn" onclick="yesClicked()">Yes 💖</button>
+      <button id="noBtn" onclick="noClicked()">No 😏</button>
+    </div>
+
+    <div class="love-text">
+      I love you so much, my baby girl 🫶🏻🫦💗
+    </div>
+  </div>
+
+  <script>
+    let yesSize = 1;
+    let noSize = 1;
+
+    function noClicked() {
+      yesSize += 0.25;
+      noSize -= 0.15;
+
+      document.getElementById("yesBtn").style.transform = `scale(${yesSize})`;
+      document.getElementById("noBtn").style.transform = `scale(${Math.max(noSize, 0.3)})`;
+    }
+
+    function yesClicked() {
+      document.getElementById("card").innerHTML = `
+        <h1>💜💜💜</h1>
+        <p style="font-size:17px;">
+          Aisa ho sakta hai ki mera <b>guddu</b>  
+          <br>
+          <b>YES na bole?</b> 😌💜
+        </p>
+
+        <p style="margin-top:18px;">
+          Dodo dikha du as a Valentine gift?  
+          <br>
+          <small>
+            Bht bra hai syi me jhoot ni bol rha 😖🥹
+          </small>
+        </p>
+
+        <p style="margin-top:22px;">
+          I love you so much, my baby girl  
+          <br>
+          🫶🏻🫦💗
+        </p>
+      `;
+    }
+
+    // Create floating hearts
+    const heartEmojis = ["💜", "💗", "💖", "🫶🏻"];
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => heart.remove(), 7000);
+    }, 350);
+  </script>
+
+</body>
+</html>
